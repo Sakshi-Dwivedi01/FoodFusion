@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — FoodFusion</title>
+  <link rel="stylesheet" href="/css/foodfusion.css" />
+</head>
+<body>
+  <div id="standard-navbar"></div>
+
+  <main class="container">
+    <h1 style="font-size:28px;font-weight:800;margin-top:26px;">Secure Checkout</h1>
+    <p style="color:var(--text-secondary);font-size:14px;">Review your delivery address, apply promo codes, and complete payment</p>
+
+    <div id="checkout-empty" style="display:none;text-align:center;padding:64px 20px;">
+      <div style="font-size:50px;margin-bottom:10px;">🛒</div>
+      <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">Your cart is empty</h2>
+      <p style="color:var(--text-secondary);margin-bottom:18px;">Add delicious items from a restaurant to place an order.</p>
+      <a href="/" class="btn-primary">Browse Restaurants</a>
+    </div>
+
+    <div id="checkout-grid" class="two-col-layout" style="display:none;">
+      <!-- Left Column: Address, Instructions, Payment -->
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <!-- Delivery Address -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h2 style="font-size:18px;font-weight:800;">1. Delivery Address</h2>
+            <button class="btn-outline" style="padding:6px 12px;font-size:12px;" onclick="Checkout.toggleNewAddrForm()">+ Add New Address</button>
+          </div>
+          <div id="address-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+          <form id="new-addr-form" style="display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-group">
+                <label>Label</label>
+                <select id="addr-label" class="form-control">
+                  <option value="Home">Home</option>
+                  <option value="Work">Work</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Pincode</label>
+                <input type="text" id="addr-pin" class="form-control" placeholder="560038" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>House / Flat / Street</label>
+              <input type="text" id="addr-street" class="form-control" placeholder="402, Emerald Residency, 12th Main" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="form-group">
+                <label>Landmark (Optional)</label>
+                <input type="text" id="addr-landmark" class="form-control" placeholder="Near Metro Station" />
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="addr-city" class="form-control" value="Bengaluru" required />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Save &amp; Use Address</button>
+          </form>
+        </div>
+
+        <!-- Tip & Cooking Request -->
+        <div class="card">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:12px;">2. Delivery Partner Tip &amp; Instructions</h2>
+          <p style="font-size:13px;color:var(--text-secondary);margin-bottom:10px;">100% of your tip goes directly to your FoodFusion delivery partner.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="filter-pill active" data-tip="0" onclick="Checkout.setTip(0, this)">No tip</button>
+            <button type="button" class="filter-pill" data-tip="10" onclick="Checkout.setTip(10, this)">₹10</button>
+            <button type="button" class="filter-pill" data-tip="20" onclick="Checkout.setTip(20, this)">₹20 ♥</button>
+            <button type="button" class="filter-pill" data-tip="30" onclick="Checkout.setTip(30, this)">₹30</button>
+            <button type="button" class="filter-pill" data-tip="50" onclick="Checkout.setTip(50, this)">₹50</button>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Cooking / Delivery Instructions (Optional)</label>
+            <input type="text" id="cooking-notes" class="form-control" placeholder="e.g. Ring bell once, make it less spicy, send cutlery" />
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="card">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:12px;">3. Payment Method</h2>
+          <div style="display:grid;gap:10px;">
+            <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;">
+              <input type="radio" name="paymentMethod" value="UPI" checked />
+              <div>
+                <strong>UPI (GPay / PhonePe / Paytm)</strong>
+                <div style="font-size:12px;color:var(--text-secondary);">Instant &amp; zero-fee verification</div>
+              </div>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;">
+              <input type="radio" name="paymentMethod" value="CARD" />
+              <div>
+                <strong>Credit / Debit Card</strong>
+                <div style="font-size:12px;color:var(--text-secondary);">Visa, Mastercard, RuPay</div>
+              </div>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;">
+              <input type="radio" name="paymentMethod" value="WALLET" />
+              <div>
+                <strong>FoodFusion Wallet</strong>
+                <div id="wallet-bal-hint" style="font-size:12px;color:var(--foodfusion-green);font-weight:700;">Checking balance...</div>
+              </div>
+            </label>
+            <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:10px;cursor:pointer;">
+              <input type="radio" name="paymentMethod" value="COD" />
+              <div>
+                <strong>Cash on Delivery</strong>
+                <div style="font-size:12px;color:var(--text-secondary);">Pay via cash or QR at your doorstep</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary & Coupons -->
+      <div class="card" style="position:sticky;top:92px;">
+        <div id="checkout-rest-info" style="padding-bottom:12px;border-bottom:1px solid var(--border);margin-bottom:12px;"></div>
+        <div id="checkout-items"></div>
+
+        <!-- Promo Code -->
+        <div style="margin:16px 0;padding:12px;background:var(--bg-subtle);border-radius:10px;">
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="coupon-input" class="form-control" placeholder="Enter promo code (e.g. FUSION50)" style="text-transform:uppercase;" />
+            <button type="button" class="btn-outline" onclick="Checkout.applyCoupon()">Apply</button>
+          </div>
+          <div id="coupon-feedback" style="font-size:12px;margin-top:6px;"></div>
+          <div id="available-coupons" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;"></div>
+        </div>
+
+        <!-- Bill Breakdown -->
+        <div id="bill-breakdown"></div>
+
+        <button id="place-order-btn" class="btn-primary" style="width:100%;margin-top:14px;padding:14px;font-size:16px;" onclick="Checkout.placeOrder()">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

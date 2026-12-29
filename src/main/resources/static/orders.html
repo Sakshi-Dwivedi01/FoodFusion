@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders, Live Tracking &amp; Table Bookings — FoodFusion</title>
+  <link rel="stylesheet" href="/css/foodfusion.css" />
+</head>
+<body>
+  <div id="standard-navbar"></div>
+
+  <main class="container" style="padding-bottom:60px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:26px 0 18px;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h1 style="font-size:28px;font-weight:800;">My Orders &amp; Table Reservations</h1>
+        <p style="font-size:14px;color:var(--text-secondary);">Follow live food delivery on the route map, reorder favourites, or manage dining bookings</p>
+      </div>
+      <a href="/" class="btn-outline">+ Explore Food &amp; Dining</a>
+    </div>
+
+    <div style="display:flex;gap:10px;margin-bottom:20px;">
+      <button class="filter-pill active" id="tab-orders-btn" onclick="OrdersPage.switchTab('orders')">🛵 Food Orders</button>
+      <button class="filter-pill" id="tab-bookings-btn" onclick="OrdersPage.switchTab('bookings')">🍽️ Table Bookings</button>
+    </div>
+
+    <div id="orders-container" style="display:flex;flex-direction:column;gap:20px;"></div>
+  </main>
+
+  <!-- Printable Receipt Modal -->
+  <div id="receipt-modal" class="modal-backdrop" onclick="if(event.target===this) OrdersPage.closeReceipt()">
+    <div class="modal-card" style="max-width:460px;">
+      <button class="modal-close" onclick="OrdersPage.closeReceipt()">&times;</button>
+      <div id="receipt-body"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

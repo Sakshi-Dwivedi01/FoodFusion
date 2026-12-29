@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodFusion — Restaurant Menu</title>
+  <link rel="stylesheet" href="/css/foodfusion.css" />
+</head>
+<body>
+  <div id="standard-navbar"></div>
+
+  <main class="container" style="padding-bottom:100px;">
+    <div id="breadcrumb" style="margin-top:18px;font-size:13px;color:var(--text-muted);">
+      <a href="/">Home</a> &nbsp;/&nbsp; <span id="bc-city">City</span> &nbsp;/&nbsp; <span id="bc-name" style="color:var(--text-primary);font-weight:600;">Restaurant</span>
+    </div>
+
+    <!-- Hero Gallery -->
+    <div id="rest-hero" class="rest-hero"></div>
+
+    <!-- Header Info -->
+    <div id="rest-header" class="rest-header-card"></div>
+
+    <!-- Available Promo Codes -->
+    <div id="coupon-strip" class="coupon-strip"></div>
+
+    <!-- Menu Controls -->
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 0;border-bottom:1px solid var(--border);">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <h2 style="font-size:22px;font-weight:800;">Order Online</h2>
+        <label style="display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;background:var(--bg-subtle);padding:6px 12px;border-radius:8px;border:1px solid var(--border);">
+          <input type="checkbox" id="veg-only-toggle" />
+          <span class="veg-mark"></span> Veg Only
+        </label>
+      </div>
+      <div style="position:relative;min-width:260px;flex:0 1 320px;">
+        <input type="text" id="menu-search-input" class="form-control" placeholder="Search within menu..." />
+      </div>
+    </div>
+
+    <!-- Menu Sidebar + Items -->
+    <div class="menu-layout">
+      <aside id="menu-sidebar" class="menu-sidebar"></aside>
+      <section id="menu-items-container"></section>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <section style="margin-top:48px;padding-top:32px;border-top:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+        <div>
+          <h2 style="font-size:22px;font-weight:800;">Reviews &amp; Ratings</h2>
+          <p style="font-size:14px;color:var(--text-secondary);">Verified feedback from FoodFusion foodies</p>
+        </div>
+      </div>
+
+      <div class="two-col-layout" style="margin-top:0;">
+        <div id="reviews-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+
+        <div class="card">
+          <h3 style="font-size:17px;font-weight:700;margin-bottom:12px;">Write a Review</h3>
+          <form id="review-form">
+            <div class="form-group">
+              <label>Your Rating</label>
+              <select id="rev-rating" class="form-control">
+                <option value="5">★★★★★ — Loved it (5/5)</option>
+                <option value="4">★★★★☆ — Great (4/5)</option>
+                <option value="3">★★★☆☆ — Good (3/5)</option>
+                <option value="2">★★☆☆☆ — Fair (2/5)</option>
+                <option value="1">★☆☆☆☆ — Poor (1/5)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Experience Type</label>
+              <select id="rev-type" class="form-control">
+                <option value="DELIVERY">Delivery</option>
+                <option value="DINING">Dining</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Your Review</label>
+              <textarea id="rev-comment" class="form-control" rows="3" placeholder="Tell others about the taste, packaging, and portion size..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Submit Review</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Cart Bar -->
+  <div id="sticky-cart-bar" class="sticky-cart-bar">
+    <div>
+      <div style="font-size:15px;font-weight:800;" id="sticky-cart-summary">0 Items | ₹0</div>
+      <div style="font-size:12px;opacity:0.9;">Extra charges may apply at checkout</div>
+    </div>
+    <button class="btn-outline" style="background:#FFFFFF;color:var(--foodfusion-green);border:none;font-weight:800;" onclick="FoodFusion.openCartDrawer()">
+      View Cart &amp; Checkout →
+    </button>
+  </div>
+
+  <!-- Dish Quick-View Modal -->
+  <div id="dish-modal" class="modal-backdrop" onclick="if(event.target===this) RestaurantPage.closeDishModal()">
+    <div class="modal-card" style="max-width:480px;padding:0;overflow:hidden;">
+      <button class="modal-close" style="z-index:3;" onclick="RestaurantPage.closeDishModal()">&times;</button>
+      <div id="dish-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Table Booking Modal -->
+  <div id="booking-modal" class="modal-backdrop" onclick="if(event.target===this) RestaurantPage.closeBookingModal()">
+    <div class="modal-card" style="max-width:480px;">
+      <button class="modal-close" onclick="RestaurantPage.closeBookingModal()">&times;</button>
+      <h3 style="font-size:20px;font-weight:800;margin-bottom:4px;">Reserve a Table</h3>
+      <p id="booking-rest-sub" style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;"></p>
+      <form id="table-booking-form">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="bk-date" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <select id="bk-guests" class="form-control">
+              <option value="2">2 Guests</option>
+              <option value="3">3 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="6">6 Guests</option>
+              <option value="8">8 Guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Select Time Slot</label>
+          <div class="time-slot-grid" id="bk-slots">
+            <button type="button" class="time-slot-pill" onclick="RestaurantPage.selectSlot('12:30 PM', this)">12:30 PM</button>
+            <button type="button" class="time-slot-pill" onclick="RestaurantPage.selectSlot('01:30 PM', this)">01:30 PM</button>
+            <button type="button" class="time-slot-pill active" onclick="RestaurantPage.selectSlot('07:30 PM', this)">07:30 PM</button>
+            <button type="button" class="time-slot-pill" onclick="RestaurantPage.selectSlot('08:30 PM', this)">08:30 PM</button>
+            <button type="button" class="time-slot-pill" onclick="RestaurantPage.selectSlot('09:30 PM', this)">09:30 PM</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>Seating Preference</label>
+            <select id="bk-seating" class="form-control">
+              <option value="Indoor">Indoor AC</option>
+              <option value="Rooftop">Rooftop / Open Air</option>
+              <option value="Window">Window Table</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Special Occasion</label>
+            <input type="text" id="bk-occasion" class="form-control" placeholder="Birthday, Date Night..." />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Confirm Instant Table Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Conflict Replace Cart Modal -->
+  <div id="conflict-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">Replace cart item?</h3>
+      <p id="conflict-msg" style="font-size:14px;color:var(--text-secondary);margin-bottom:20px;"></p>
+      <div style="display:flex;gap:12px;justify-content:flex-end;">
+        <button class="btn-outline" onclick="RestaurantPage.dismissConflict()">No, Keep Old</button>
+        <button class="btn-primary" onclick="RestaurantPage.confirmReplaceCart()">Yes, Start Fresh</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/restaurant.js"></script>
+</body>
+</html>

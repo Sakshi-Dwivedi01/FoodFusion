@@ -1,0 +1,9 @@
+target/
+data/
+*.log
+*.jar
+*.war
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
