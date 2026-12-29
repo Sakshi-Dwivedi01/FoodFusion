@@ -1,15 +1,15 @@
-# FoodFusion — Full-Stack Food Ordering & Restaurant Discovery Platform
+# Food Fusion — Full-Stack Food Ordering & Dining Platform
 
-FoodFusion is a full-stack Zomato-inspired food ordering web application built with **Java 17**, **Spring Boot 3**, **Spring Security (JWT + BCrypt)**, **Spring Data JPA**, **H2 / MySQL**, and **HTML5 / CSS3 / Vanilla JavaScript**.
+**Food Fusion** is a Zomato-inspired full-stack food ordering and restaurant discovery platform built with **Java 17+**, **Spring Boot 3**, **Spring Security (JWT + BCrypt)**, **Spring Data JPA**, **H2 / MySQL**, and **HTML5 / CSS3 / Vanilla JavaScript**.
 
 ## Features
 
-- **Restaurant Discovery (`index.html`)**: City switcher, live autocomplete search across restaurants & dishes, category carousel, curated collections, filter pills (Pure Veg, Rating 4.5+, Great Offers, Under 25 mins), sorting, and bookmarking.
-- **Restaurant Menu & Reviews (`restaurant.html`)**: Veg-only toggle, menu search, category sidebar, official Veg/Non-Veg marks, interactive Add / `+/-` quantity steppers, cross-restaurant cart protection, promo code strip, and customer review submission.
-- **Persistent Cart & Checkout (`checkout.html`)**: Guest cart in `localStorage` automatically synced to the backend upon login, saved delivery addresses + inline address creation, delivery partner tip selector, cooking instructions, promo coupon validation (`FUSION50`, `WELCOME100`, `FEAST20`, `FREEDEL`), and payment options (UPI, Card, FoodFusion Wallet, Cash on Delivery).
-- **Live Order Tracking & History (`orders.html`)**: 5-stage live order tracker (`PLACED` → `CONFIRMED` → `PREPARING` → `OUT_FOR_DELIVERY` → `DELIVERED`), delivery partner details, status simulation button, cancellation with instant wallet refund, and one-click reorder.
-- **User Profile & Wallet (`profile.html`)**: Profile editing, FoodFusion Wallet balance, address book management, and bookmarked restaurants.
-- **Partner & Admin Portal (`admin.html`)**: Revenue & order KPIs, live order status management, restaurant creation & open/closed toggling, and menu dish CRUD.
+- **Delivery, Dining Out & Food Fusion Gold (`index.html`)**: Switch between Delivery, Dining Out (instant table booking), and Food Fusion Gold (free delivery + ₹40 extra discount on orders ≥ ₹299 at Gold Partner kitchens). Includes city selector, live autocomplete search across restaurants & dishes, category carousel, top brands strip, curated collections, filter pills, and sorting.
+- **Restaurant Menu, Dish Quick-View & Table Booking (`restaurant.html`)**: Veg-only toggle, menu search, category sidebar, official Veg/Non-Veg marks, interactive Add / `+/-` quantity steppers, cross-restaurant cart protection, dish quick-view modal, promo code strip, instant table reservations, and customer review submission.
+- **Persistent Cart & Checkout (`checkout.html`)**: Guest cart in `localStorage` automatically synced to the backend upon login, saved delivery addresses + inline address creation, delivery partner tip selector, cooking instructions, promo coupon validation (`FUSION50`, `WELCOME100`, `FEAST20`, `FREEDEL`), and payment options (UPI, Card, Food Fusion Wallet, Cash on Delivery).
+- **Live Route Map, Order Tracking & Table Bookings (`orders.html`)**: Animated Kitchen → Rider → Home SVG delivery map, 5-stage order tracker (`PLACED` → `CONFIRMED` → `PREPARING` → `OUT_FOR_DELIVERY` → `DELIVERED`), auto-track live demo, printable receipts, cancellation with instant wallet refund, one-click reorder, and table reservation management.
+- **User Profile, Wallet & Gold (`profile.html`)**: Profile editing, Food Fusion Wallet top-up, Food Fusion Gold subscription, address book management, and bookmarked restaurants.
+- **Partner & Admin Portal (`admin.html`)**: Revenue & order KPIs, live order status management, table booking management, restaurant creation & open/closed toggling, and menu dish CRUD.
 
 ## Demo Accounts
 
@@ -21,8 +21,14 @@ FoodFusion is a full-stack Zomato-inspired food ordering web application built w
 Requires **Java 17+** and **Maven 3.8+**:
 
 ```bash
-cd foodfusion
+cd FoodFusion
 mvn spring-boot:run
+```
+
+Or on Windows, run:
+
+```bat
+run-foodfusion.cmd
 ```
 
 Then open **http://localhost:8080** in your browser.
