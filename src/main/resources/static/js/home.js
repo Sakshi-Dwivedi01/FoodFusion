@@ -162,7 +162,7 @@ const Home = (() => {
       }
       const cityLabel = state.city ? ` in ${state.city}` : ' across India';
       const cuisineLabel = state.cuisine ? `${state.cuisine} ` : '';
-      const modePrefix = state.mode === 'dining' ? 'Dining & Table Booking ' : (state.mode === 'gold' ? 'FoodFusion Gold Partner ' : 'Delivery ');
+      const modePrefix = state.mode === 'dining' ? 'Dining & Table Booking ' : (state.mode === 'gold' ? 'Food Fusion Gold Partner ' : 'Delivery ');
       document.getElementById('restaurants-heading').textContent = `${cuisineLabel}${modePrefix}Restaurants${cityLabel}`;
       document.getElementById('restaurants-count').textContent = `${list.length} restaurant${list.length === 1 ? '' : 's'} available`;
 
@@ -315,7 +315,7 @@ const Home = (() => {
     if (!slot) return;
     const user = FoodFusion.getUser();
     if (user && user.goldMember) {
-      slot.innerHTML = `<div style="background:rgba(36,150,63,0.2);border:1px solid #22C55E;color:#86EFAC;padding:12px 20px;border-radius:12px;font-weight:800;">✓ FoodFusion Gold Active</div>`;
+      slot.innerHTML = `<div style="background:rgba(36,150,63,0.2);border:1px solid #22C55E;color:#86EFAC;padding:12px 20px;border-radius:12px;font-weight:800;">✓ Food Fusion Gold Active</div>`;
     } else {
       slot.innerHTML = `<button class="btn-primary" style="background:linear-gradient(135deg,#F59E0B,#D97706);color:#18181B;padding:14px 24px;font-size:15px;" onclick="Home.activateGold()">Activate Gold · ₹199</button>`;
     }
@@ -324,7 +324,7 @@ const Home = (() => {
   async function activateGold() {
     if (!FoodFusion.getToken()) {
       FoodFusion.openAuthModal('login');
-      FoodFusion.showToast('Sign in to activate FoodFusion Gold');
+      FoodFusion.showToast('Sign in to activate Food Fusion Gold');
       return;
     }
     try {
@@ -332,7 +332,7 @@ const Home = (() => {
       localStorage.setItem('foodfusion_user', JSON.stringify(updated));
       FoodFusion.updateAuthNav();
       renderGoldBanner();
-      FoodFusion.showToast('Welcome to FoodFusion Gold! Enjoy free delivery & Gold perks.', 'success');
+      FoodFusion.showToast('Welcome to Food Fusion Gold! Enjoy free delivery & Gold perks.', 'success');
     } catch (err) {
       FoodFusion.showToast(err.message, 'error');
     }

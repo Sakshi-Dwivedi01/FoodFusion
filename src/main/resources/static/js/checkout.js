@@ -189,14 +189,14 @@ const Checkout = (() => {
     const goldExtra = (isGold && cart.subtotal >= 299) ? 40 : 0;
     const total = Math.max(0, cart.subtotal + cart.deliveryFee + cart.platformFee + cart.taxAmount + tipAmount - discountAmount - goldExtra);
     document.getElementById('bill-breakdown').innerHTML = `
-      ${isGold ? `<div style="background:#FEF3C7;color:#92400E;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;">👑 FoodFusion Gold Active: Free Delivery${goldExtra > 0 ? ' + ₹40 Gold Savings applied!' : ''}</div>` : ''}
+      ${isGold ? `<div style="background:#FEF3C7;color:#92400E;padding:8px 12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px;">👑 Food Fusion Gold Active: Free Delivery${goldExtra > 0 ? ' + ₹40 Gold Savings applied!' : ''}</div>` : ''}
       <div class="bill-row"><span>Item Total</span><span>₹${cart.subtotal.toFixed(2)}</span></div>
       <div class="bill-row"><span>Delivery Partner Fee</span><span>${cart.deliveryFee === 0 ? '<strong style="color:var(--foodfusion-green);">FREE</strong>' : '₹' + cart.deliveryFee.toFixed(2)}</span></div>
       <div class="bill-row"><span>Platform Fee</span><span>₹${cart.platformFee.toFixed(2)}</span></div>
       <div class="bill-row"><span>GST &amp; Restaurant Charges (5%)</span><span>₹${cart.taxAmount.toFixed(2)}</span></div>
       ${tipAmount > 0 ? `<div class="bill-row"><span>Delivery Partner Tip</span><span>₹${tipAmount.toFixed(2)}</span></div>` : ''}
       ${discountAmount > 0 ? `<div class="bill-row" style="color:var(--foodfusion-green);font-weight:700;"><span>Promo Discount (${appliedCoupon})</span><span>−₹${discountAmount.toFixed(2)}</span></div>` : ''}
-      ${goldExtra > 0 ? `<div class="bill-row" style="color:#B45309;font-weight:700;"><span>👑 FoodFusion Gold Discount</span><span>−₹${goldExtra.toFixed(2)}</span></div>` : ''}
+      ${goldExtra > 0 ? `<div class="bill-row" style="color:#B45309;font-weight:700;"><span>👑 Food Fusion Gold Discount</span><span>−₹${goldExtra.toFixed(2)}</span></div>` : ''}
       <div class="bill-row total"><span>To Pay</span><span>₹${total.toFixed(2)}</span></div>
     `;
     document.getElementById('place-order-btn').textContent = `Place Order · ₹${total.toFixed(2)}`;

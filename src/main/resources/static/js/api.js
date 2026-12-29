@@ -11,7 +11,7 @@ const FoodFusion = (() => {
         <rect width="600" height="400" fill="url(#g)"/>
         <circle cx="300" cy="175" r="56" fill="#EF4F5F" opacity="0.18"/>
         <text x="300" y="190" text-anchor="middle" font-family="sans-serif" font-size="44">🍽️</text>
-        <text x="300" y="260" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#E23744">FoodFusion Kitchen</text>
+        <text x="300" y="260" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#E23744">Food Fusion Kitchen</text>
       </svg>`
     );
 
@@ -38,7 +38,7 @@ const FoodFusion = (() => {
     localStorage.removeItem(USER_KEY);
     updateAuthNav();
     refreshCartBadge();
-    showToast('Signed out from FoodFusion');
+    showToast('Signed out from Food Fusion');
     if (['/checkout.html', '/orders.html', '/profile.html', '/admin.html'].includes(window.location.pathname)) {
       window.location.href = '/';
     } else {
@@ -240,7 +240,7 @@ const FoodFusion = (() => {
                 <label>Password</label>
                 <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
               </div>
-              <button type="submit" class="btn-primary" style="width:100%;">Sign In to FoodFusion</button>
+              <button type="submit" class="btn-primary" style="width:100%;">Sign In to Food Fusion</button>
 
               <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--text-secondary);">
                 <div style="margin-bottom:6px;font-weight:700;">Quick Demo Accounts:</div>
@@ -268,7 +268,7 @@ const FoodFusion = (() => {
                 <label>Password (min 6 chars)</label>
                 <input type="password" id="reg-password" class="form-control" minlength="6" required />
               </div>
-              <button type="submit" class="btn-primary" style="width:100%;">Create FoodFusion Account (₹500 Bonus!)</button>
+              <button type="submit" class="btn-primary" style="width:100%;">Create Food Fusion Account (₹500 Bonus!)</button>
             </form>
           </div>
         </div>
@@ -327,7 +327,7 @@ const FoodFusion = (() => {
           closeAuthModal();
           updateAuthNav();
           await refreshCartBadge();
-          showToast('Account created! ₹500 added to FoodFusion Wallet.', 'success');
+          showToast('Account created! ₹500 added to Food Fusion Wallet.', 'success');
           if (typeof window.onFoodFusionAuthChange === 'function') window.onFoodFusionAuthChange(res.user);
         } catch (err) {
           showToast(err.message, 'error');
@@ -382,7 +382,7 @@ const FoodFusion = (() => {
       body.innerHTML = `
         <div style="text-align:center;padding:56px 16px;">
           <div style="font-size:48px;margin-bottom:10px;">🛒</div>
-          <h4 style="font-size:18px;font-weight:700;margin-bottom:6px;">Your FoodFusion cart is empty</h4>
+          <h4 style="font-size:18px;font-weight:700;margin-bottom:6px;">Your Food Fusion cart is empty</h4>
           <p style="font-size:14px;color:var(--text-secondary);margin-bottom:18px;">Good food is always cooking! Go ahead and explore top restaurants.</p>
           <a href="/" class="btn-primary" style="display:inline-block;">Explore Restaurants</a>
         </div>`;
@@ -463,7 +463,7 @@ const FoodFusion = (() => {
     navEl.innerHTML = `
       <header class="navbar">
         <div class="container navbar-inner">
-          <a href="/" class="brand-logo">foodfusion <span class="brand-badge">FOOD</span></a>
+          <a href="/" class="brand-logo">Food Fusion <span class="brand-badge">FOOD</span></a>
           <div class="nav-links">
             <a href="/" class="nav-link" style="${activePage === 'home' ? 'color:var(--foodfusion-red-dark);font-weight:700;' : ''}">Explore</a>
             <div id="nav-auth-slot" style="display:flex;align-items:center;gap:8px;"></div>

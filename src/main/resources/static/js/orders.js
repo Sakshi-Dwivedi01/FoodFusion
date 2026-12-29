@@ -18,7 +18,7 @@ const OrdersPage = (() => {
       FoodFusion.openAuthModal('login');
       document.getElementById('orders-container').innerHTML = `
         <div class="card" style="text-align:center;padding:48px;">
-          <h3>Sign in to view your FoodFusion orders and table reservations</h3>
+          <h3>Sign in to view your Food Fusion orders and table reservations</h3>
           <button class="btn-primary" style="margin-top:12px;" onclick="FoodFusion.openAuthModal('login')">Sign In</button>
         </div>`;
       window.onFoodFusionAuthChange = loadData;
@@ -57,7 +57,7 @@ const OrdersPage = (() => {
           <div class="card" style="text-align:center;padding:56px;">
             <div style="font-size:48px;margin-bottom:10px;">🍽️</div>
             <h3 style="font-size:20px;font-weight:800;">No table reservations yet</h3>
-            <p style="color:var(--text-secondary);margin:8px 0 18px;">Explore Dining Out on FoodFusion to book a table instantaneously.</p>
+            <p style="color:var(--text-secondary);margin:8px 0 18px;">Explore Dining Out on Food Fusion to book a table instantaneously.</p>
             <a href="/" class="btn-primary">Find Dining Spots</a>
           </div>`;
         return;
@@ -279,7 +279,7 @@ const OrdersPage = (() => {
   function openReceipt(o) {
     document.getElementById('receipt-body').innerHTML = `
       <div style="text-align:center;border-bottom:1px dashed var(--border);padding-bottom:12px;margin-bottom:12px;">
-        <div class="brand-logo" style="font-size:26px;">foodfusion</div>
+        <div class="brand-logo" style="font-size:26px;">Food Fusion</div>
         <div style="font-size:13px;color:var(--text-secondary);">Tax Invoice &amp; Order Receipt</div>
         <div style="font-size:12px;font-weight:700;margin-top:4px;">#${FoodFusion.escapeHtml(o.orderNumber)} · ${new Date(o.createdAt).toLocaleString()}</div>
       </div>

@@ -92,7 +92,7 @@ const RestaurantPage = (() => {
     detail = await FoodFusion.apiFetch(`/api/restaurants/${id}`);
     const r = detail.restaurant;
 
-    document.title = `${r.name} — FoodFusion`;
+    document.title = `${r.name} — Food Fusion`;
     document.getElementById('bc-city').textContent = r.city;
     document.getElementById('bc-name').textContent = r.name;
 

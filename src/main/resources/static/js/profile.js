@@ -5,7 +5,7 @@ const ProfilePage = (() => {
       FoodFusion.openAuthModal('login');
       document.getElementById('profile-content').innerHTML = `
         <div class="card" style="text-align:center;padding:48px;">
-          <h3>Sign in to view your FoodFusion profile, wallet, and saved restaurants</h3>
+          <h3>Sign in to view your Food Fusion profile, wallet, and saved restaurants</h3>
           <button class="btn-primary" style="margin-top:14px;" onclick="FoodFusion.openAuthModal('login')">Sign In</button>
         </div>`;
       window.onFoodFusionAuthChange = loadAll;
@@ -37,7 +37,7 @@ const ProfilePage = (() => {
                   <div style="font-size:13px;color:var(--text-secondary);">${FoodFusion.escapeHtml(me.email)} · Role: ${me.role}</div>
                 </div>
                 <div style="background:var(--foodfusion-green-soft);color:var(--foodfusion-green);padding:10px 16px;border-radius:12px;text-align:right;">
-                  <div style="font-size:11px;font-weight:700;text-transform:uppercase;">FoodFusion Wallet</div>
+                  <div style="font-size:11px;font-weight:700;text-transform:uppercase;">Food Fusion Wallet</div>
                   <div style="font-size:20px;font-weight:800;">₹${me.walletBalance.toFixed(2)}</div>
                 </div>
               </div>
@@ -47,7 +47,7 @@ const ProfilePage = (() => {
                 <button type="button" class="btn-outline" style="padding:5px 10px;font-size:12px;" onclick="ProfilePage.topUp(1000)">+ ₹1,000</button>
                 <button type="button" class="btn-outline" style="padding:5px 10px;font-size:12px;" onclick="ProfilePage.topUp(2000)">+ ₹2,000</button>
                 ${!me.goldMember
-                  ? `<button type="button" class="btn-primary" style="margin-left:auto;background:linear-gradient(135deg,#F59E0B,#D97706);color:#18181B;padding:6px 12px;font-size:12px;" onclick="ProfilePage.activateGold()">👑 Join FoodFusion Gold (₹199)</button>`
+                  ? `<button type="button" class="btn-primary" style="margin-left:auto;background:linear-gradient(135deg,#F59E0B,#D97706);color:#18181B;padding:6px 12px;font-size:12px;" onclick="ProfilePage.activateGold()">👑 Join Food Fusion Gold (₹199)</button>`
                   : `<span style="margin-left:auto;font-size:12px;color:#B45309;font-weight:700;">👑 Gold Active until ${new Date(me.goldExpiresAt).toLocaleDateString()}</span>`}
               </div>
               <form id="profile-form">
@@ -191,7 +191,7 @@ const ProfilePage = (() => {
         method: 'POST',
         body: JSON.stringify({ amount })
       });
-      FoodFusion.showToast(`₹${amount} added to FoodFusion Wallet!`, 'success');
+      FoodFusion.showToast(`₹${amount} added to Food Fusion Wallet!`, 'success');
       loadAll();
     } catch (err) {
       FoodFusion.showToast(err.message, 'error');
@@ -201,7 +201,7 @@ const ProfilePage = (() => {
   async function activateGold() {
     try {
       await FoodFusion.apiFetch('/api/user/gold/subscribe', { method: 'POST' });
-      FoodFusion.showToast('FoodFusion Gold activated! Free delivery unlocked.', 'success');
+      FoodFusion.showToast('Food Fusion Gold activated! Free delivery unlocked.', 'success');
       loadAll();
     } catch (err) {
       FoodFusion.showToast(err.message, 'error');
